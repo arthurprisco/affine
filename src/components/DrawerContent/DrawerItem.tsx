@@ -25,7 +25,7 @@ const VARIANTS = {
     container: "flex-row items-center gap-4 rounded-lg px-2 py-3.5",
     label: "text-sm",
     labelColor: "font-body text-on-primary",
-    iconBox: "w-5",
+    iconBox: "min-w-5",
     iconSize: 20,
     iconColor: colors.on.primary.DEFAULT,
   },
@@ -33,7 +33,7 @@ const VARIANTS = {
     container: "flex-row items-center gap-4 px-2 py-3",
     label: "text-sm",
     labelColor: "font-body text-on-primary-subtle",
-    iconBox: "w-5",
+    iconBox: "min-w-5",
     iconSize: 18,
     iconColor: colors.on.primary.subtle,
   },
@@ -68,7 +68,8 @@ export function DrawerItem({
         busy: loading,
       }}
     >
-      {/* Largura fixa para o spinner não deslocar o label */}
+      {/* Largura mínima para o spinner não deslocar o label; cresce com a
+          escala de fonte do sistema, que também aumenta os ícones (são Text). */}
       <View className={`${variantStyles.iconBox} items-center justify-center`}>
         {loading ? (
           <ActivityIndicator size="small" color={iconColor} />

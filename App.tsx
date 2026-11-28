@@ -35,8 +35,10 @@ export default function App() {
   // Necessário para os gestos do react-native-gesture-handler (ex.: arrastar etapas).
   return (
     <GestureHandlerRootView>
-      {/* Necessário para o KeyboardScrollView acompanhar o teclado. */}
-      <KeyboardProvider>
+      {/* Necessário para o KeyboardScrollView acompanhar o teclado.
+          `statusBarTranslucent`: sem ele o provider reserva a área da barra do
+          sistema (faixa branca no topo) e a NavBar não consegue pintá-la. */}
+      <KeyboardProvider statusBarTranslucent>
         <Routes />
       </KeyboardProvider>
     </GestureHandlerRootView>

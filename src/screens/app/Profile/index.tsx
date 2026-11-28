@@ -241,8 +241,12 @@ export default function Profile() {
                   }
                   trackColor={{
                     false: colors.line.DEFAULT,
-                    true: colors.accent.DEFAULT,
+                    true: colors.accent.soft,
                   }}
+                  // Android pinta a bolinha de azul por padrão; laranja quando ligado.
+                  thumbColor={
+                    enabled[item.key] ? colors.accent.DEFAULT : colors.surface
+                  }
                   ios_backgroundColor={colors.line.DEFAULT}
                   accessibilityLabel={item.title}
                 />
